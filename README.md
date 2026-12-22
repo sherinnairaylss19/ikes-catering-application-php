@@ -1,41 +1,22 @@
-# realtime-application-tier-php
-Studi kasus pengembangan aplikasi perangkat lunak desktop cross-platform real-time menggunakan websocket server dengan pendekatan <b>3-Tier Architecture Pattern</b> (client-tier, application-tier, data-tier) dan <b>Layered Architecture Pattern</b> (presentation layer, business logic layer, data access layer, data source layer).
+# ikes-catering-application-php
 
-<h3>3-Tier Architecture Pattern + WebSocket Server</h3>
-<ol>
-  <li><b>Realtime Client-Tier (Java Swing)</b> https://github.com/fachrulpbm/realtime-client-tier-swing</li>
-    <ul>
-      <li><b>Presentation Layer</b> (MVC Pattern)</li>
-        <ul>
-          <li>model</li>
-          <li>view</li>
-          <li>controller</li>
-          <li>worker (background thread)</li>
-          <li>api</li>
-        </ul>
-    </ul>
-  <li><b>Realtime Application-Tier (PHP Native)</b> https://github.com/fachrulpbm/realtime-application-tier-php</li>
-    <ul>
-      <li><b>Business Logic Layer</b> (Service Layer Pattern)</li>
-        <ul>
-          <li>services</li>
-          <li>core/App</li>
-          <li>core/Controller</li>
-          <li>controllers</li>
-        </ul>
-      <li><b>Data Access Layer</b> (DAO Pattern)</li>
-        <ul>
-          <li>core/Model</li>
-          <li>models</li>
-          <li>config</li>
-        </ul>
-    </ul>
-  <li><b>Data-Tier (DBMS MySQL)</b> https://github.com/fachrulpbm/data-tier-mysql</li>
-    <ul>
-      <li><b>Data Source Layer</b></li>
-        <ul>
-          <li>Database Engine</li>
-        </ul>
-    </ul>
-  <li><b>Realtime Websocket Server (Node.js + WS)</b> https://github.com/fachrulpbm/realtime-websocket-server</li>
-</ol>
+Application-tier berbasis PHP Native (PDO, Service Layer, dan DAO) untuk aplikasi kasir (Point of Sales) **Ike's Catering** pada Tugas Besar Pemrograman Berorientasi Objek.
+
+> Kode dasar dimodifikasi dari repositori dosen pengampu: [fachrulpbm/realtime-application-tier-php](https://github.com/fachrulpbm/realtime-application-tier-php).
+
+## Modul & Endpoint Utama
+
+- **Kategori Paket** (`/kategori-paket`) — CRUD & validasi duplikasi/relasi
+- **Paket** (`/paket`) — CRUD dengan relasi `kategori_id` (`LEFT JOIN`)
+- **Pengguna** (`/pengguna`) — CRUD manajemen pengguna tanpa mengekspos password/hash
+- **Laporan** (`/laporan`) — rekap `Harian`, `Periode`, dan `Per+Paket`
+
+## Integrasi Realtime
+
+Setelah operasi tulis berhasil ke MySQL (`ikes_catering_pos`), service layer mengirim notifikasi ke `POST http://localhost:3000/notify` pada [ikes-catering-realtime-server](https://github.com/sherinnairaylss19/ikes-catering-realtime-server) (dengan fallback aman bila server WebSocket sedang mati).
+
+## Menjalankan Lokal
+
+1. Pastikan MySQL & Apache XAMPP aktif dan database `ikes_catering_pos` sudah diimpor.
+2. Tempatkan repositori di `C:\xampp\htdocs\ikes-catering-application-php`.
+3. Base URL API: `http://localhost/ikes-catering-application-php/public`.
