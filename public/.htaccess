@@ -2,7 +2,7 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
     
-    RewriteBase /realtime-application-tier-php/public/
+    RewriteBase /ikes-catering-application-php/public/
     
     RewriteCond %{REQUEST_METHOD} OPTIONS
     RewriteRule ^(.*)$ index.php [QSA,L]

@@ -1,7 +1,8 @@
 <?php
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+ini_set('display_errors', 0); // jangan cetak warning PHP ke body (merusak JSON); lihat error log Apache
+ini_set('display_startup_errors', 0);
+ini_set('log_errors', 1);
 
 header("Content-Type: application/json; charset=UTF-8");
 header("Access-Control-Allow-Origin: *");
@@ -19,9 +20,29 @@ try {
     require_once '../app/config/Database.php';
     require_once '../app/core/Model.php';
     require_once '../app/core/Controller.php';
+    require_once '../app/core/ApiException.php';
+    require_once '../app/core/HandlesApiErrors.php';
     require_once '../app/models/Mahasiswa.php';
     require_once '../app/services/MahasiswaService.php';
     require_once '../app/controllers/MahasiswaController.php';
+
+    // ===== MODUL SHERIN: Kategori Paket, Paket, Pengguna, Laporan, Realtime =====
+    require_once '../app/models/KategoriPaket.php';
+    require_once '../app/models/Paket.php';
+    require_once '../app/models/Pengguna.php';
+    require_once '../app/models/Laporan.php';
+    require_once '../app/services/ServiceHelpers.php';
+    require_once '../app/services/RealtimeNotifier.php';
+    require_once '../app/services/KategoriPaketService.php';
+    require_once '../app/services/PaketService.php';
+    require_once '../app/services/PenggunaService.php';
+    require_once '../app/services/LaporanService.php';
+    require_once '../app/controllers/KategoriPaketController.php';
+    require_once '../app/controllers/PaketController.php';
+    require_once '../app/controllers/PenggunaController.php';
+    require_once '../app/controllers/LaporanController.php';
+    // ===== AKHIR MODUL SHERIN =====
+
     require_once '../app/core/App.php';
     
     // Start app

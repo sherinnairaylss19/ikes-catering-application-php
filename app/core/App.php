@@ -13,7 +13,7 @@ class App {
         $url = $this->parseUrl();
         
         // Tentukan controller name
-        $controllerName = isset($url[0]) ? ucfirst(strtolower($url[0])) . 'Controller' : 'MahasiswaController';
+        $controllerName = isset($url[0]) ? $this->controllerClassName($url[0]) : 'MahasiswaController';
         
         // Cek apakah class sudah ada (sudah di-load di index.php)
         if (class_exists($controllerName)) {
@@ -71,6 +71,16 @@ class App {
         } else {
             $this->notFound("Method {$this->method} tidak ditemukan di controller");
         }
+    }
+
+    /**
+     * Mengubah segmen URL menjadi nama class controller.
+     * Mendukung tanda hubung: "kategori-paket" => "KategoriPaketController".
+     * Segmen tanpa tanda hubung berperilaku sama seperti sebelumnya ("mahasiswa" => "MahasiswaController").
+     */
+    private function controllerClassName($segment) {
+        $words = explode('-', strtolower($segment));
+        return implode('', array_map('ucfirst', $words)) . 'Controller';
     }
 
     private function parseUrl() {
